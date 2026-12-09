@@ -972,6 +972,25 @@ public class DBManager {
         execSQL(MessageSql.SQL_UPDATE_MESSAGE_CONTENT_WITH_MESSAGE_NO, args);
     }
 
+    public void customUpdateMessageContent(MessageContent content, String type, Conversation conversation,
+                                           long startTime, long endTime, String senderId) {
+        String subChannel = conversation.getSubChannel();
+        if (subChannel == null) {
+            subChannel = "";
+        }
+        String encoded = new String(content.encode());
+        String searchContent = content.getSearchContent();
+        int conversationType = conversation.getConversationType().getValue();
+        String conversationId = conversation.getConversationId();
+        if (TextUtils.isEmpty(senderId)) {
+            execSQL(MessageSql.SQL_CUSTOM_UPDATE_MESSAGE_CONTENT,
+                    new Object[]{encoded, type, searchContent, conversationType, conversationId, subChannel, startTime, endTime});
+        } else {
+            execSQL(MessageSql.SQL_CUSTOM_UPDATE_MESSAGE_CONTENT + " AND sender = ?",
+                    new Object[]{encoded, type, searchContent, conversationType, conversationId, subChannel, startTime, endTime, senderId});
+        }
+    }
+
     public void setMessageState(long clientMsgNo, Message.MessageState state) {
         execSQL(MessageSql.sqlUpdateMessageState(state.getValue(), clientMsgNo));
     }

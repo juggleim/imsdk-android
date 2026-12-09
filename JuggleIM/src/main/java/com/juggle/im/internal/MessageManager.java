@@ -54,6 +54,7 @@ import com.juggle.im.internal.model.messages.MsgExSetMessage;
 import com.juggle.im.internal.model.messages.MsgModifyMessage;
 import com.juggle.im.internal.model.messages.ReadNtfMessage;
 import com.juggle.im.internal.model.messages.RecallCmdMessage;
+import com.juggle.im.internal.model.messages.RecallCustomMessage;
 import com.juggle.im.internal.model.messages.TagAddConvMessage;
 import com.juggle.im.internal.model.messages.TagDelConvMessage;
 import com.juggle.im.internal.model.messages.TopConvMessage;
@@ -146,6 +147,7 @@ public class MessageManager implements IMessageManager, JWebSocket.IWebSocketMes
         ContentTypeCenter.getInstance().registerContentType(DeleteConversationTagMessage.class);
         ContentTypeCenter.getInstance().registerContentType(CreateConversationTagMessage.class);
         ContentTypeCenter.getInstance().registerContentType(UserStatusChangeMessage.class);
+        ContentTypeCenter.getInstance().registerContentType(RecallCustomMessage.class);
     }
 
     private ConcreteMessage saveMessageWithContent(MessageContent content,
@@ -2894,6 +2896,26 @@ public class MessageManager implements IMessageManager, JWebSocket.IWebSocketMes
         return null;
     }
 
+    private void handleRecallCustomMessage(ConcreteMessage message) {
+        Conversation conversation = message.getConversation();
+        if (conversation == null || conversation.getConversationType() == null
+                || TextUtils.isEmpty(conversation.getConversationId())
+                || !(message.getContent() instanceof RecallCustomMessage)) {
+            return;
+        }
+        RecallCustomMessage content = (RecallCustomMessage) message.getContent();
+        if (content.getStartTime() < 0 || content.getEndTime() < content.getStartTime()) {
+            return;
+        }
+        mCore.getDbManager().customUpdateMessageContent(new RecallInfoMessage(), RecallInfoMessage.CONTENT_TYPE,
+                conversation, content.getStartTime(), content.getEndTime(), content.getSenderId());
+        if (mListenerMap != null) {
+            for (IMessageListener listener : mListenerMap.values()) {
+                mCore.getCallbackHandler().post(() -> listener.onMessageListUpdate(conversation));
+            }
+        }
+    }
+
     private void handleReceiveMessages(List<ConcreteMessage> messages, boolean isSync) {
         List<ConcreteMessage> messagesToSave = messagesToSave(messages);
         insertRemoteMessages(messagesToSave);
@@ -2912,6 +2934,11 @@ public class MessageManager implements IMessageManager, JWebSocket.IWebSocketMes
                 sendTime = message.getTimestamp();
             } else if (message.getDirection() == Message.MessageDirection.RECEIVE && !isStatusMessage) {
                 receiveTime = message.getTimestamp();
+            }
+
+            if (RecallCustomMessage.CONTENT_TYPE.equals(message.getContentType())) {
+                handleRecallCustomMessage(message);
+                continue;
             }
 
             // user status change

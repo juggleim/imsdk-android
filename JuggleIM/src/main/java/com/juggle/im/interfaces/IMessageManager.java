@@ -552,6 +552,10 @@ public interface IMessageManager {
         // Callback for message updates.
         void onMessageUpdate(Message message);
 
+        // Callback when the message list in a conversation is updated.
+        default void onMessageListUpdate(Conversation conversation) {
+        }
+
         // Callback for added message reactions.
         void onMessageReactionAdd(Conversation conversation, MessageReaction reaction);
 

@@ -421,6 +421,7 @@ class MessageSql {
 
     static final String SQL_UPDATE_MESSAGE_CONTENT_WITH_MESSAGE_ID = "UPDATE message SET content = ?, type = ?, search_content = ? WHERE message_uid = ?";
     static final String SQL_UPDATE_MESSAGE_CONTENT_WITH_MESSAGE_NO = "UPDATE message SET content = ?, type = ?, search_content = ? WHERE id = ?";
+    static final String SQL_CUSTOM_UPDATE_MESSAGE_CONTENT = "UPDATE message SET content = ?, type = ?, search_content = ? WHERE conversation_type = ? AND conversation_id = ? AND subchannel = ? AND timestamp >= ? AND timestamp <= ?";
 
     static String sqlDeleteMessagesByMessageId(int count) {
         return "UPDATE message SET is_deleted = 1 WHERE message_uid IN " + CursorHelper.getQuestionMarkPlaceholder(count);
