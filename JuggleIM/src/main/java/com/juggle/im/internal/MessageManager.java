@@ -2997,9 +2997,6 @@ public class MessageManager implements IMessageManager, JWebSocket.IWebSocketMes
 
             //tag add conversation
             if (message.getContentType().equals(TagAddConvMessage.CONTENT_TYPE)) {
-                if (message.getTimestamp() <= mCore.getConversationSyncTime()) {
-                    continue;
-                }
                 TagAddConvMessage cmd = (TagAddConvMessage) message.getContent();
                 if (cmd.getConversations() == null
                 || cmd.getConversations().isEmpty()
@@ -3013,9 +3010,6 @@ public class MessageManager implements IMessageManager, JWebSocket.IWebSocketMes
 
             //tag remove conversation
             if (message.getContentType().equals(TagDelConvMessage.CONTENT_TYPE)) {
-                if (message.getTimestamp() <= mCore.getConversationSyncTime()) {
-                    continue;
-                }
                 TagDelConvMessage cmd = (TagDelConvMessage) message.getContent();
                 if (cmd.getConversations() == null
                         || cmd.getConversations().isEmpty()

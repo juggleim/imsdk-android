@@ -3108,8 +3108,8 @@ class PBData {
             put(DEL_MSG_EX_SET, PBRcvObj.PBRcvType.simpleQryAckCallbackTimestamp);
             put(QRY_MSG_EX_SET, PBRcvObj.PBRcvType.qryMsgExtAck);
             put(MODIFY_MSG, PBRcvObj.PBRcvType.simpleQryAckCallbackTimestamp);
-            put(TAG_ADD_CONVERS, PBRcvObj.PBRcvType.simpleQryAck);
-            put(TAG_DEL_CONVERS, PBRcvObj.PBRcvType.simpleQryAck);
+            put(TAG_ADD_CONVERS, PBRcvObj.PBRcvType.simpleQryAckCallbackTimestamp);
+            put(TAG_DEL_CONVERS, PBRcvObj.PBRcvType.simpleQryAckCallbackTimestamp);
             put(SET_TOP_MSG, PBRcvObj.PBRcvType.simpleQryAckCallbackTimestamp);
             put(DEL_TOP_MSG, PBRcvObj.PBRcvType.simpleQryAckCallbackTimestamp);
             put(GET_TOP_MSG, PBRcvObj.PBRcvType.getTopMsgAck);

@@ -9,7 +9,6 @@ import com.juggle.im.internal.core.JIMCore;
 import com.juggle.im.internal.core.network.wscallback.AddConversationCallback;
 import com.juggle.im.internal.core.network.wscallback.SyncConversationsCallback;
 import com.juggle.im.internal.core.network.wscallback.WebSocketDataCallback;
-import com.juggle.im.internal.core.network.wscallback.WebSocketSimpleCallback;
 import com.juggle.im.internal.core.network.wscallback.WebSocketTimestampCallback;
 import com.juggle.im.internal.model.ConcreteConversationInfo;
 import com.juggle.im.internal.model.ConcreteMessage;
@@ -630,10 +629,11 @@ public class ConversationManager implements IConversationManager, MessageManager
             }
             return;
         }
-        mCore.getWebSocket().addConversationsToTag(conversations, tagId, mCore.getUserId(), new WebSocketSimpleCallback() {
+        mCore.getWebSocket().addConversationsToTag(conversations, tagId, mCore.getUserId(), new WebSocketTimestampCallback() {
             @Override
-            public void onSuccess() {
+            public void onSuccess(long timestamp) {
                 JLogger.i("CONV-TagAdd", "success");
+                mMessageManager.updateMessageSendSyncTime(timestamp);
                 mCore.getDbManager().addConversationsToTag(conversations, tagId);
                 if (callback != null) {
                     mCore.getCallbackHandler().post(callback::onSuccess);
@@ -676,10 +676,11 @@ public class ConversationManager implements IConversationManager, MessageManager
             }
             return;
         }
-        mCore.getWebSocket().removeConversationsFromTag(conversations, tagId, mCore.getUserId(), new WebSocketSimpleCallback() {
+        mCore.getWebSocket().removeConversationsFromTag(conversations, tagId, mCore.getUserId(), new WebSocketTimestampCallback() {
             @Override
-            public void onSuccess() {
+            public void onSuccess(long timestamp) {
                 JLogger.i("CONV-TagRemove", "success");
+                mMessageManager.updateMessageSendSyncTime(timestamp);
                 mCore.getDbManager().removeConversationsFromTag(conversations, tagId);
                 if (callback != null) {
                     mCore.getCallbackHandler().post(callback::onSuccess);

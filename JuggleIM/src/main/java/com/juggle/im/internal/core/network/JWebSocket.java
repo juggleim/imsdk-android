@@ -708,7 +708,7 @@ public class JWebSocket implements WebSocketCommandManager.CommandTimeoutListene
         });
     }
 
-    public void addConversationsToTag(List<Conversation> conversations, String tagId, String userId, WebSocketSimpleCallback callback) {
+    public void addConversationsToTag(List<Conversation> conversations, String tagId, String userId, WebSocketTimestampCallback callback) {
         mSendHandler.post(() -> {
             Integer key = mCmdIndex;
             byte[] bytes = mPbData.addConversationsToTag(conversations, tagId, userId, mCmdIndex++);
@@ -718,7 +718,7 @@ public class JWebSocket implements WebSocketCommandManager.CommandTimeoutListene
         });
     }
 
-    public void removeConversationsFromTag(List<Conversation> conversations, String tagId, String userId, WebSocketSimpleCallback callback) {
+    public void removeConversationsFromTag(List<Conversation> conversations, String tagId, String userId, WebSocketTimestampCallback callback) {
         mSendHandler.post(() -> {
             Integer key = mCmdIndex;
             byte[] bytes = mPbData.removeConversationsFromTag(conversations, tagId, userId, mCmdIndex++);
