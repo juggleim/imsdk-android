@@ -337,6 +337,7 @@ public class ConnectionManager extends StateMachine implements IConnectionManage
                 || errorCode == ConstInternal.ErrorCode.USER_PROHIBITED
                 || errorCode == ConstInternal.ErrorCode.USER_KICKED_BY_OTHER_CLIENT
                 || errorCode == ConstInternal.ErrorCode.USER_LOG_OUT
+                || errorCode == ConstInternal.ErrorCode.OTHER_CLIENT_ALREADY_ONLINE
                 || errorCode == ConstInternal.ErrorCode.CONNECT_FORBIDDEN;
     }
 
@@ -429,7 +430,12 @@ public class ConnectionManager extends StateMachine implements IConnectionManage
 
     public void connect() {
         openDB();
-        mCore.getWebSocket().connect(mCore.getAppKey(), mCore.getToken(), mCore.getDeviceId(), mCore.getPackageName(), mCore.getNetworkType(), mCore.getCarrier(), mPushChannel, mPushToken, mCore.getSystemLanguage(), mCore.getServers(), mSignKey, mConnectHeaders);
+        boolean noKick = !TextUtils.isEmpty(mCore.getSession());
+        mCore.getWebSocket().connect(mCore.getAppKey(), mCore.getToken(), mCore.getDeviceId(), mCore.getPackageName(), mCore.getNetworkType(), mCore.getCarrier(), mPushChannel, mPushToken, mCore.getSystemLanguage(), mCore.getServers(), mSignKey, mConnectHeaders, noKick);
+    }
+
+    public void resetSession() {
+        mCore.setSession("");
     }
 
     public void enterConnected() {

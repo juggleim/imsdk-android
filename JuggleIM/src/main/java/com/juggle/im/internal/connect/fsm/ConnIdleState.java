@@ -31,6 +31,7 @@ public class ConnIdleState extends ConnBaseState {
                 String token = (String) msg.obj;
                 manager.updateToken(token);
                 manager.notifyConnecting();
+                manager.resetSession();
                 manager.transitionToConnectingState();
                 break;
 

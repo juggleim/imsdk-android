@@ -94,7 +94,8 @@ class PBData {
                        String networkId,
                        String ispNum,
                        String clientIp,
-                       String language) {
+                       String language,
+                       boolean noKick) {
         Connect.ConnectMsgBody.Builder builder = Connect.ConnectMsgBody.newBuilder();
         builder.setProtoId(PROTO_ID)
                 .setSdkVersion(SDK_VERSION)
@@ -144,6 +145,7 @@ class PBData {
         if (mConverter2 != null) {
             builder.setSecretNegotiate(ByteString.copyFrom(mConverter2.getPubKey()));
         }
+        builder.setNoKick(noKick);
         Connect.ConnectMsgBody body = builder.build();
         byte[] payload = mConverter.encode(body.toByteArray());
 

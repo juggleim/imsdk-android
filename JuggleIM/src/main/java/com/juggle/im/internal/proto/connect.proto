@@ -29,6 +29,7 @@ message ConnectMsgBody{
     string language = 18;//Language setting
     bool isBackend = 19;//Whether the app is in the background
     string voipToken = 20;// voip token of iOS
+    bool noKick =21;
     
     bytes secretNegotiate = 101; //Secret negotiation
 }

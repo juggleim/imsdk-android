@@ -79,7 +79,7 @@ public class JWebSocket implements WebSocketCommandManager.CommandTimeoutListene
         mCompeteStatusList = new ArrayList<>();
     }
 
-    public void connect(String appKey, String token, String deviceId, String packageName, String networkType, String carrier, PushChannel pushChannel, String pushToken, String language, List<String> servers, String signKey, Map<String, String> headers) {
+    public void connect(String appKey, String token, String deviceId, String packageName, String networkType, String carrier, PushChannel pushChannel, String pushToken, String language, List<String> servers, String signKey, Map<String, String> headers, boolean noKick) {
         JLogger.i("WS-Connect", "appKey is " + JUtility.maskAppKey(appKey) + ", token is " + JUtility.maskToken(token) + ", servers is " + servers);
         mSendHandler.post(() -> {
             mAppKey = appKey;
@@ -93,6 +93,7 @@ public class JWebSocket implements WebSocketCommandManager.CommandTimeoutListene
             mLanguage = language;
             mSignKey = signKey;
             mConnectHeaders = headers;
+            mNoKick = noKick;
 
             resetWebSocketClient();
 
@@ -1271,7 +1272,8 @@ public class JWebSocket implements WebSocketCommandManager.CommandTimeoutListene
                 mNetworkType,
                 mCarrier,
                 ip == null ? "" : ip,
-                mLanguage);
+                mLanguage,
+                mNoKick);
         sendWhenOpenInternal(bytes);
     }
 
@@ -1906,6 +1908,7 @@ public class JWebSocket implements WebSocketCommandManager.CommandTimeoutListene
     private final Handler mSendHandler;
     private String mSignKey;
     private Map<String, String> mConnectHeaders;
+    private boolean mNoKick;
     private final ExecutorService mExecutorService = Executors.newFixedThreadPool(MAX_CONCURRENT_COUNT);
 
     private static final String PROTOCOL_HEAD = "://";

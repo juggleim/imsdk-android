@@ -22,6 +22,8 @@ public class JErrorCode {
     public static final int USER_KICKED_BY_OTHER_CLIENT = 11011;
     // User logged out.
     public static final int USER_LOG_OUT = 11012;
+    // Other client already online.
+    public static final int OTHER_CLIENT_ALREADY_ONLINE = 11024;
 
     // Not friends.
     public static final int NOT_FRIEND = 12009;
